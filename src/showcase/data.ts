@@ -1,3 +1,4 @@
+import type { Day } from "../lib";
 import type { MarkName } from "../lib/art";
 import type { AccentName } from "../lib/shell";
 import type { crew } from "./art";
@@ -65,3 +66,15 @@ export const boards: Record<House, Board> = {
     ],
   },
 };
+
+/** A made-up running log ending on 22 December: three habitual days a week, slips, an ill fortnight, and distances that slowly grow. */
+export function runningLog(length: number): Day[] {
+  let state = 7;
+  const next = () => (state = (state * 16807) % 2147483647) / 2147483647;
+  return Array.from({ length }, (_, i) => {
+    const left = length - 1 - i, date = new Date(Date.UTC(2026, 11, 22) - left * 864e5), weekday = date.getUTCDay();
+    const habit = { 0: 0.86, 2: 0.78, 4: 0.7 }[weekday] ?? 0.1, luck = next(), size = next();
+    const km = (left > 118 && left < 134) || luck > habit ? 0 : Math.round((weekday === 0 ? 8 : 4) + size * 3 + (i / length) * (weekday === 0 ? 7 : 3));
+    return { date: date.toISOString().slice(0, 10), amount: Math.min(4, Math.ceil(km / 4)) as Day["amount"], note: km ? `${km} km` : "rest" };
+  });
+}

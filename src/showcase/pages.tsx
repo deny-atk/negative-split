@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { accents, Icon, icons, Mark, marks, type IconName, type MarkName } from "../lib";
 import { patterns, type PatternName } from "../lib/art/patterns";
 import { entries } from "./catalogue";
@@ -30,9 +30,16 @@ function EntryDemo({ children, name, code, file }: { children: ReactNode; name: 
 }
 
 export function ComponentsPage() {
+  const [at, setAt] = useState("");
+  useEffect(() => {
+    // The entry under the top third of the window is the one being read
+    const watch = new IntersectionObserver((seen) => { const now = seen.find((s) => s.isIntersecting); if (now) setAt(now.target.id); }, { rootMargin: "-15% 0px -80%" });
+    document.querySelectorAll(".entry").forEach((e) => watch.observe(e));
+    return () => watch.disconnect();
+  }, []);
   return (
     <div className="page page--split">
-      <nav className="toc" aria-label="Components">{entries.map((e) => <a key={e.id} href={`#components/${e.id}`}>{e.name}</a>)}</nav>
+      <nav className="toc" aria-label="Components">{entries.map((e) => <a key={e.id} href={`#components/${e.id}`} aria-current={at === `components/${e.id}` ? "location" : undefined}>{e.name}</a>)}</nav>
       <div className="entries">
         {entries.map((e) => (
           <section key={e.id} id={`components/${e.id}`} className="entry">
