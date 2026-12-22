@@ -1,0 +1,23 @@
+.ns-tracker { inline-size: 160px; aspect-ratio: 1; }
+.ns-tracker svg { display: block; fill: none; stroke: #2f6b3c; stroke-width: 0.8; overflow: visible; }
+.ns-tracker__field { fill: #07140a; stroke: var(--ns-ok) !important; stroke-width: 1.5; }
+.ns-tracker__self { fill: #dfffe8; stroke: none; }
+.ns-tracker__ping { stroke: var(--ns-ok); transform-origin: 50% 50%; animation: ns-ping 2.4s ease-out infinite; }
+@keyframes ns-ping { from { transform: scale(0.2); opacity: 1; } 70%, to { transform: scale(2.85); opacity: 0; } }
+.ns-tracker [data-kind] { stroke: none; } .ns-tracker [data-kind="hostile"] { fill: #ff4a40; } .ns-tracker [data-kind="crew"] { fill: var(--ns-ok); }
+
+.ns-compass { text-align: center; font-weight: 700; } .ns-compass__strip { position: relative; block-size: 26px; }
+.ns-compass__strip span { position: absolute; inset-block-start: 4px; translate: -50% 0; } .ns-compass__strip span:not([data-name])::before { content: ""; display: block; inline-size: 3px; block-size: 3px; margin-block-start: 8px; background: currentColor; }
+.ns-compass b { display: inline-block; padding: 5px 10px 4px; border-inline: 2px solid; font-size: 1.0625rem; } .ns-compass p { color: var(--ns-signal-line); }
+
+[data-slot="A1"] { --slot: #6fe0f2; } [data-slot="B2"] { --slot: #f08af0; } [data-slot="C3"] { --slot: #ffbf47; }
+.ns-shell .ns-crew { display: grid; gap: 10px; inline-size: 210px; }
+.ns-crew li { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 8px; align-items: center; font-weight: 650; }
+.ns-crew__slot { padding: 3px 5px 2px; background: var(--slot); color: var(--ns-ink); font-size: 0.8125rem; }
+.ns-crew__bars { grid-column: 1 / -1; display: grid; gap: 2px; } .ns-crew__bars i { block-size: 5px; background: linear-gradient(90deg, var(--ns-chalk) calc(var(--hp) * 100%), rgb(255 255 255 / 0.22) 0); }
+.ns-crew__bars i:last-child { block-size: 3px; background: linear-gradient(90deg, var(--ns-ok) calc(var(--sh) * 100%), rgb(255 255 255 / 0.22) 0); }
+.ns-crew [data-down] .ns-crew__state { background: var(--ns-danger); color: var(--ns-ink); padding: 0 6px; }
+
+.ns-ability { display: grid; justify-items: center; gap: 6px; }
+.ns-ability > span { display: grid; place-items: center; inline-size: 56px; block-size: 40px; font: 700 1rem/1 var(--ns-mono); color: var(--ns-chalk); background: linear-gradient(0deg, rgb(255 255 255 / 0.28) calc(var(--share) * 100%), transparent 0), rgb(12 12 13 / 0.78); }
+.ns-ability[data-ready] > span { color: var(--ns-ink); background: repeating-linear-gradient(135deg, var(--ns-accent) 0 5px, color-mix(in oklab, var(--ns-accent), black 14%) 5px 10px); }

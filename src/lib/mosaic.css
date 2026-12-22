@@ -1,0 +1,2 @@
+.ns-mosaic { display: block; inline-size: 100%; block-size: 100%; image-rendering: pixelated; }
+ns-mosaic, ns-swarm { display: block; } ns-icon, ns-mark, ns-tear { display: contents; }

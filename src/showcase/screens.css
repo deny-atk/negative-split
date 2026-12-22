@@ -1,0 +1,27 @@
+.loadout { color-scheme: dark; color: var(--ns-text); background: var(--ns-ground); padding: 16px; margin-inline: -16px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; }
+.ns-tile__art > svg:not(.ns-icon) { inline-size: 86%; block-size: 46px; }
+.loadout__detail { display: grid; align-content: start; gap: 14px; padding: 16px; background: var(--ns-panel); border-radius: var(--ns-radius); }
+.loadout__art { display: grid; place-items: center; block-size: 150px; color: var(--ns-text); background: linear-gradient(170deg, color-mix(in oklab, var(--level), var(--ns-ground) 50%), var(--ns-ground)); }
+.loadout__art > svg { inline-size: 70%; block-size: 105px; }
+.loadout__title { display: flex; align-items: center; gap: 10px; } .ns-shell .loadout__title h3 { font-size: 1.375rem; font-weight: 750; margin-inline-end: auto; }
+.loadout__detail > p { min-block-size: 2.9em; font-size: 0.875rem; } .loadout__acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.loadout__empty { display: grid; gap: 14px; place-content: center; justify-items: start; min-block-size: 390px; padding: 24px; }
+
+.hud { color-scheme: dark; position: relative; aspect-ratio: 16 / 9; min-block-size: 560px; inline-size: 100%; overflow: hidden; background: linear-gradient(#ff9d1c, #ffcf9a 60%, #1800ff); --ns-text: #fff; }
+.hud__world { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; mix-blend-mode: multiply; filter: brightness(1.25) contrast(1.05); }
+.hud > :not(.hud__world) { position: absolute; }
+.hud__clock { inset: 26px auto auto 28px; padding: 8px 14px 6px; border-radius: 99px; background: rgb(12 12 13 / 0.78); font-size: 1.125rem; }
+.hud__compass { inset: 24px 0 auto; margin-inline: auto; inline-size: min(380px, 34%); padding: 4px 10px 6px; background: rgb(12 12 13 / 0.62); }
+.ns-shell .hud__goals { inset: 24px 28px auto auto; inline-size: 270px; display: grid; gap: 6px; transform: perspective(700px) rotateY(-9deg); transform-origin: right; }
+.hud__goals li { display: flex; gap: 10px; align-items: start; padding: 9px 10px; background: rgb(12 12 13 / 0.82); font-weight: 600; } .hud__goals li div { flex: 1; display: grid; gap: 5px; } .hud__goals .ns-bar { background: rgb(255 255 255 / 0.2); }
+.hud__crew { inset: auto auto 28px 28px; padding: 12px; background: rgb(12 12 13 / 0.72); }
+.hud__abilities { inset: auto 0 28px; margin-inline: auto; inline-size: fit-content; display: flex; gap: 6px; padding: 8px; background: rgb(12 12 13 / 0.6); }
+.hud__ammo { inset: auto 28px 28px auto; padding: 12px 14px 10px; background: rgb(12 12 13 / 0.78); font-weight: 600; } .hud__ammo b { font-size: 3rem; font-weight: 800; } .hud__ammo span { font-size: 1.25rem; }
+.hud__tracker { inset: 78px auto auto 28px; } .hud__tracker .ns-tracker { inline-size: 132px; }
+@media (max-width: 900px) {
+  .loadout { grid-template-columns: 1fr; }
+  .hud { color-scheme: dark; aspect-ratio: auto; block-size: 720px; } .hud__compass { inline-size: auto; inset-inline: 130px 16px; }
+  .ns-shell .hud__goals { inset: 90px 16px auto auto; inline-size: calc(100% - 180px); transform: none; } .hud__tracker .ns-tracker { inline-size: 110px; } .hud__clock, .hud__tracker { inset-inline-start: 16px; }
+  .hud__crew { inset: auto 16px 124px 16px; inline-size: fit-content; } .hud__abilities { margin: 0; inset-inline: 16px auto; bottom: 16px; } .hud__ammo { inset-inline-end: 16px; bottom: 124px; }
+}
+@media (max-width: 560px) { .loadout .ns-tiles__grid { --cols: 2 !important; --rows: 6 !important; } }

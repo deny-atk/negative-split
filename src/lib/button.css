@@ -1,0 +1,28 @@
+.ns-shell .ns-button {
+  --bg: var(--ns-raised); --fg: var(--ns-text);
+  position: relative; display: inline-flex; align-items: center; gap: 10px; min-block-size: var(--ns-hit); padding: 0 14px;
+  border-radius: var(--ns-radius); background: var(--bg); color: var(--fg); font-weight: 600; overflow: hidden;
+  transition: translate 90ms var(--ns-ease), background-color 120ms;
+}
+.ns-button__label { flex: 1; }
+.ns-shell .ns-button[data-tone="signal"] { --bg: var(--ns-signal); --fg: var(--ns-ink); }
+.ns-shell .ns-button[data-tone="solid"] { --bg: var(--ns-pick); --fg: var(--ns-pick-ink); }
+.ns-shell .ns-button[data-tone="danger"] { --bg: var(--ns-danger); --fg: var(--ns-ink); }
+.ns-shell .ns-button[data-tone="ghost"] { --bg: transparent; box-shadow: inset 0 0 0 1px var(--ns-line); }
+.ns-shell .ns-button[data-tone="bare"] { --bg: transparent; padding-inline: 10px; }
+.ns-shell .ns-button:hover:not(:disabled) { --bg: color-mix(in oklab, var(--from, var(--ns-raised)) 86%, light-dark(#000, #fff)); }
+.ns-shell .ns-button[data-tone="signal"]:hover:not(:disabled) { --from: var(--ns-signal); }
+.ns-shell .ns-button[data-tone="solid"]:hover:not(:disabled) { --from: var(--ns-pick); }
+.ns-shell .ns-button[data-tone="danger"]:hover:not(:disabled) { --from: var(--ns-danger); }
+/* A press steps the button right, the same move as a split card */
+.ns-shell .ns-button:active:not(:disabled) { translate: 3px 0; }
+.ns-shell .ns-button:disabled { cursor: not-allowed; color: var(--ns-muted); --bg: transparent; box-shadow: inset 0 0 0 1px var(--ns-line); }
+
+.ns-hold::before { content: ""; position: absolute; inset: 0; background: var(--ns-text); mix-blend-mode: difference; transform: scaleX(0); transform-origin: left; transition: transform 120ms; }
+.ns-hold[data-held]::before { transform: scaleX(1); transition: transform var(--ns-hold) steps(12); }
+.ns-hold__hint { font-family: var(--ns-code); letter-spacing: 0.03em; padding-inline-start: 10px; border-inline-start: 1px solid; }
+
+.ns-keycap {
+  display: inline-grid; place-items: center; min-inline-size: 22px; block-size: 22px; padding-inline: 5px;
+  border: 1.5px solid; border-radius: 3px; font: 600 var(--ns-size-1)/1 var(--ns-mono);
+}

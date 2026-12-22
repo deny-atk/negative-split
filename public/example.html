@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Negative Split without React</title>
+<link rel="stylesheet" href="assets/kit/negative-split.css">
+<style>
+  body { margin: 0; }
+  main { max-width: 960px; margin: auto; padding: 28px 20px 60px; display: grid; gap: 20px; }
+  main > header, .cols { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+  .cols > * { flex: 1 1 340px; align-self: start; }
+  h1 { font-size: 2rem; font-weight: 750; }
+  ns-mosaic, ns-mosaic canvas { display: block; width: 100%; } ns-mosaic { height: 170px; }
+</style>
+</head>
+<!-- .ns-shell sets fonts and colours for everything inside it. data-theme: dark, light or auto. data-accent: orange, sky, pink, red, violet or mint. -->
+<body class="ns-shell" data-theme="auto" data-accent="sky">
+<main>
+  <header>
+    <h1 class="ns-type-wide">Garden</h1>
+    <div style="display:flex; gap:8px">
+      <button class="ns-button" data-tone="signal" id="add"><span class="ns-button__label">Add plant</span><ns-icon name="plus"></ns-icon></button>
+      <span class="ns-menu">
+        <button class="ns-button" data-tone="bare" popovertarget="more" aria-label="More"><ns-icon name="more"></ns-icon></button>
+        <div id="more" popover class="ns-menu__list" role="group" aria-label="More"><button><ns-icon name="copy"></ns-icon>Duplicate</button><button data-danger="true"><ns-icon name="trash"></ns-icon>Delete</button></div>
+      </span>
+    </div>
+  </header>
+
+  <ns-mosaic src="sample.svg" alt="Hills at dusk" dot="2" shift="0.2" seed="5" inks="#111211, var(--ns-system), var(--ns-accent)"></ns-mosaic>
+
+  <div class="cols">
+    <section class="ns-panel" aria-label="Today">
+      <header><h2 class="ns-type-wide">Today</h2></header>
+      <div class="ns-panel__body"><ul class="ns-list">
+        <li class="ns-row ns-task"><label class="ns-task__label"><input data-look="box" type="checkbox"><span class="ns-row__text"><span class="ns-row__title">Water the basil</span><span class="ns-row__note">Two days dry</span></span></label><span class="ns-row__trail"><span class="ns-tag" data-tone="danger">Late</span></span></li>
+        <li class="ns-row ns-task"><label class="ns-task__label"><input data-look="box" type="checkbox" checked><span class="ns-row__text"><span class="ns-row__title">Turn the aloe</span></span></label></li>
+      </ul></div>
+    </section>
+
+    <article class="ns-split">
+      <div class="ns-split__top ns-paper">
+        <h3 class="ns-split__title ns-type-wide">Raised bed<span> [1/2]</span></h3>
+        <div class="ns-split__body"><span class="ns-split__tag">Project</span><div>Fill it before the frost, so the soil settles by spring.</div></div>
+      </div>
+      <div class="ns-split__bottom ns-paper">
+        <ns-tear seed="7"></ns-tear>
+        <div class="ns-split__step"><p>Bags of soil</p>
+          <!-- --share is value / max. The count is printed twice, so it stays readable across the edge of the fill. -->
+          <div class="ns-bar" role="progressbar" aria-label="Bags of soil" aria-valuemin="0" aria-valuemax="12" aria-valuenow="7" style="--share: 0.583"><span aria-hidden="true">7/12</span><span aria-hidden="true" class="ns-bar__fill">7/12</span></div>
+          <span class="ns-split__note"><ns-mark name="clover"></ns-mark>12</span></div>
+      </div>
+    </article>
+  </div>
+
+  <div><button class="ns-button ns-hold" data-tone="danger" id="clear"><span class="ns-button__label">Clear the garden</span><span aria-hidden="true" class="ns-hold__hint">Hold</span></button></div>
+</main>
+<script type="module">
+  import { hold, toast } from "./assets/kit/negative-split.js";
+  document.getElementById("add").onclick = () => toast("Plant added", { undo: () => toast("Plant removed") });
+  hold(document.getElementById("clear"), () => toast("Garden cleared"));
+</script>
+</body>
+</html>

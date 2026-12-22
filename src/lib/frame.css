@@ -1,0 +1,14 @@
+.ns-frame { container: ns-frame / inline-size; background: var(--ns-ground); }
+.ns-frame__in { display: grid; grid-template-columns: 184px minmax(0, 1fr); min-block-size: inherit; }
+.ns-frame__rail { display: flex; flex-direction: column; gap: 4px; padding: 16px 12px; background: var(--ns-void); }
+.ns-shell .ns-frame__name { font-size: 1.25rem; font-weight: 800; padding: 6px 10px 18px; }
+.ns-shell .ns-frame__rail button { display: flex; align-items: center; gap: 12px; min-block-size: var(--ns-hit); padding: 0 10px; border-radius: 2px; font-weight: 600; color: var(--ns-muted); }
+.ns-frame__rail button span:not(.ns-sr) { flex: 1; } .ns-shell .ns-frame__rail button:hover { color: var(--ns-text); background: var(--ns-panel); }
+.ns-shell .ns-frame__rail button[aria-current] { background: var(--ns-signal); color: var(--ns-ink); font-weight: 750; }
+.ns-frame__rail b { font-weight: 700; } .ns-frame__page { display: grid; align-content: start; gap: 20px; padding: 20px 24px 28px; }
+.ns-frame__page > header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 20px; min-block-size: 44px; } .ns-shell .ns-frame__page > header :is(h1, h2) { font-size: 1.875rem; font-weight: 750; margin: 0; } .ns-frame__acts { display: flex; flex-wrap: wrap; gap: 8px; }
+@container ns-frame (max-width: 680px) {
+  .ns-frame__in { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; } .ns-frame__page { padding: 16px 16px 24px; }
+  .ns-frame__rail { grid-row: 2; position: sticky; inset-block-end: 0; z-index: 3; flex-direction: row; gap: 0; padding: 0 0 env(safe-area-inset-bottom, 0); } .ns-frame__name { display: none; }
+  .ns-shell .ns-frame__rail button { position: relative; flex: 1; flex-direction: column; justify-content: center; gap: 5px; min-block-size: 58px; padding: 6px 2px; border-radius: 0; } .ns-frame__rail button span:not(.ns-sr) { flex: none; } .ns-frame__rail b { position: absolute; inset: 6px calc(50% - 24px) auto auto; }
+}

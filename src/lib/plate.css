@@ -1,0 +1,21 @@
+.ns-plate { color: var(--ns-ink); border-radius: var(--ns-radius) var(--ns-radius) 0 0; overflow: hidden; }
+.ns-plate__head {
+  display: grid; gap: 5px; padding: 11px 12px 9px; font-weight: 700;
+  background: linear-gradient(90deg, var(--ns-accent) calc(var(--share) * 100%), color-mix(in oklab, var(--ns-accent), black 22%) 0);
+  border-block-end: 1px solid var(--ns-ground);
+}
+.ns-plate__no { font-size: 1.125rem; }
+.ns-plate__mark { display: grid; place-items: center; aspect-ratio: 3 / 2; background: var(--ns-accent); }
+.ns-plate__mark .ns-mark { inline-size: 42%; }
+
+.ns-profile {
+  --n: 10px;
+  display: grid; align-content: start; gap: 14px; padding: 18px calc(16px + var(--n)) 20px 16px; background: var(--ns-panel);
+  /* The right edge steps in at a third and back out below, like a file tab */
+  clip-path: polygon(0 0, 100% 0, 100% 72px, calc(100% - var(--n)) 72px, calc(100% - var(--n)) calc(100% - 72px), 100% calc(100% - 72px), 100% 100%, 0 100%);
+}
+.ns-shell .ns-profile h2 { font-size: var(--ns-size-5); line-height: 0.9; color: var(--ns-accent-text); text-transform: uppercase; }
+.ns-profile__role { font-weight: 700; margin-block-start: -8px; }
+.ns-profile h3 { color: var(--ns-accent-text); font-weight: 600; }
+
+.ns-steplabel { font-size: var(--ns-size-4); font-weight: 800; line-height: 1.18; text-transform: uppercase; background: var(--ns-signal); color: var(--ns-ink); padding: 0.1em 0.4em 0.12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }

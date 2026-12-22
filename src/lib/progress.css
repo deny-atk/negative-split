@@ -1,0 +1,17 @@
+.ns-bar { position: relative; block-size: 18px; background: var(--ns-ink); color: var(--ns-chalk); font: 700 0.8125rem/18px var(--ns-mono); overflow: hidden; }
+.ns-bar > span { position: absolute; inset: 0; padding-inline: 5px; }
+.ns-bar__fill { background: var(--ns-accent); color: var(--ns-ink); clip-path: inset(0 calc(100% - var(--share) * 100%) 0 0); transition: clip-path 300ms steps(8); }
+.ns-bar[data-done] .ns-bar__fill { background: var(--ns-signal); }
+
+.ns-shell .ns-capsule { display: flex; inline-size: fit-content; gap: 2px; border-radius: 99px; overflow: hidden; }
+.ns-capsule li {
+  --bg: var(--ns-paper); --deep: var(--ns-paper-deep);
+  display: flex; align-items: center; gap: 6px; block-size: 30px; padding: 0 12px; color: var(--ns-ink); font-weight: 700;
+  background: linear-gradient(90deg, var(--bg) calc(var(--share) * 100%), var(--deep) 0);
+}
+.ns-capsule li:first-child { padding-inline-start: 16px; }
+.ns-capsule li:last-child { padding-inline-end: 16px; }
+.ns-capsule li[data-tone="signal"] { --bg: var(--ns-signal); --deep: var(--ns-signal-deep); }
+.ns-capsule li[data-tone="dark"] { --bg: #3b3c41; --deep: #2d2e32; color: var(--ns-chalk); }
+.ns-capsule li[data-tone="danger"] { --bg: var(--ns-danger); --deep: #a82622; }
+.ns-capsule .ns-icon { inline-size: 14px; block-size: 14px; }

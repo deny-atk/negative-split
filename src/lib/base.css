@@ -1,0 +1,59 @@
+/* Layered, so component styles win whatever order a bundler loads the files in. */
+@layer ns-base {
+.ns-shell {
+  background: var(--ns-ground);
+  color: var(--ns-text);
+  color-scheme: dark;
+  accent-color: var(--ns-accent);
+  font: 450 var(--ns-size-1) / 1.45 var(--ns-mono);
+  -webkit-font-smoothing: antialiased;
+}
+.ns-shell :where(*, *::before, *::after) { box-sizing: border-box; min-width: 0; }
+.ns-shell :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset) { margin: 0; padding: 0; border: 0; font: inherit; }
+.ns-shell :where(ul, ol) { list-style: none; }
+.ns-shell :where(button) { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: start; }
+.ns-shell :where(a) { color: inherit; }
+.ns-shell :focus-visible { outline: 2px solid var(--ns-focus, var(--ns-text)); outline-offset: 2px; }
+
+.ns-shell[data-theme="light"] { color-scheme: light; }
+.ns-shell[data-theme="auto"] { color-scheme: light dark; }
+
+/* Anything inside paper reads as ink on grey, in either theme, without its own overrides. */
+.ns-paper { --ns-line: #8b8d96; background: var(--ns-paper); color: var(--ns-ink); color-scheme: light; }
+
+.ns-type-wide { font-family: var(--ns-wide); font-stretch: 125%; font-weight: 700; line-height: 1; }
+.ns-type-name { font-family: var(--ns-name); font-weight: 400; line-height: 0.95; }
+.ns-type-code { font-family: var(--ns-code); font-weight: 400; line-height: 1; letter-spacing: 0.03em; }
+.ns-type-split { font-feature-settings: "ss01"; }
+
+.ns-icon { inline-size: 1.25em; block-size: 1.25em; flex: none; display: block; }
+.ns-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Registration crosses in the four corners of a positioned box */
+.ns-marks { position: relative; }
+.ns-marks::after {
+  --c: var(--ns-mark, currentColor);
+  content: ""; position: absolute; inset: var(--ns-mark-inset, 8px); pointer-events: none; opacity: 0.6;
+  background:
+    linear-gradient(var(--c) 0 0) 0 4px / 9px 1px, linear-gradient(var(--c) 0 0) 4px 0 / 1px 9px,
+    linear-gradient(var(--c) 0 0) 100% 4px / 9px 1px, linear-gradient(var(--c) 0 0) calc(100% - 4px) 0 / 1px 9px,
+    linear-gradient(var(--c) 0 0) 0 calc(100% - 4px) / 9px 1px, linear-gradient(var(--c) 0 0) 4px 100% / 1px 9px,
+    linear-gradient(var(--c) 0 0) 100% calc(100% - 4px) / 9px 1px, linear-gradient(var(--c) 0 0) calc(100% - 4px) 100% / 1px 9px;
+  background-repeat: no-repeat;
+}
+
+/* Long text people write or read: notes, articles, recipes */
+.ns-prose { max-inline-size: 68ch; font-size: var(--ns-size-2); line-height: 1.65; overflow-wrap: break-word; }
+.ns-prose > * + * { margin-block-start: 1em; }
+.ns-prose :where(h1, h2, h3) { font-family: var(--ns-wide); font-stretch: 125%; font-weight: 750; line-height: 1.15; }
+.ns-prose :where(h1) { font-size: var(--ns-size-4); } .ns-prose :where(h2) { font-size: 1.25rem; margin-block-start: 1.8em; } .ns-prose :where(h3) { font-size: var(--ns-size-2); margin-block-start: 1.6em; }
+.ns-prose :where(a) { text-underline-offset: 3px; text-decoration-thickness: 2px; text-decoration-color: var(--ns-accent); }
+.ns-prose :where(ul, ol) { padding-inline-start: 1.6em; } .ns-prose :where(ul) { list-style: square; } .ns-prose :where(ol) { list-style: decimal; } .ns-prose :where(li + li) { margin-block-start: 0.35em; }
+.ns-prose :where(blockquote) { margin-inline: 0; padding-inline-start: 1em; border-inline-start: 6px solid var(--ns-accent); }
+.ns-prose :where(code) { font: inherit; background: var(--ns-raised); padding: 1px 5px; } .ns-prose :where(pre) { overflow-x: auto; padding: 14px 16px; background: var(--ns-void); } .ns-prose :where(pre code) { background: none; padding: 0; }
+.ns-prose :where(hr) { border: 0; block-size: 8px; background: repeating-linear-gradient(90deg, var(--ns-line) 0 8px, transparent 8px 16px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ns-shell *, .ns-shell *::before, .ns-shell *::after { animation: none !important; transition: none !important; }
+}
+}

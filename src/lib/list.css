@@ -1,0 +1,32 @@
+.ns-panel { display: flex; flex-direction: column; background: var(--ns-panel); border-radius: var(--ns-radius); overflow: clip; }
+.ns-panel > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-block-size: 46px; padding: 3px 6px 3px 14px; border-block-end: 1px solid var(--ns-line); }
+.ns-shell .ns-panel > header h2 { font-size: var(--ns-size-2); font-weight: 750; padding-block: 8px; }
+.ns-panel[data-loud] > header { background: var(--ns-accent); color: var(--ns-ink); border-color: transparent; --ns-text: var(--ns-ink); }
+.ns-panel__body { flex: 1; padding: 14px; } .ns-panel__body:has(> .ns-list:only-child) { padding-block: 0; }
+
+.ns-row { display: flex; align-items: center; gap: 12px; min-block-size: 48px; position: relative; } .ns-row + .ns-row { border-block-start: 1px solid color-mix(in oklab, var(--ns-line), transparent 45%); }
+.ns-row__lead { flex: none; display: grid; place-items: center; min-inline-size: 24px; }
+.ns-shell .ns-row__text { flex: 1; display: grid; gap: 1px; padding-block: 8px; } .ns-shell a.ns-row__text { text-decoration: none; }
+.ns-row__title { font-weight: 600; font-size: 0.875rem; overflow-wrap: anywhere; } .ns-row__note { color: var(--ns-muted); }
+.ns-row__trail { flex: none; display: flex; align-items: center; gap: 8px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ns-row__hit:hover .ns-row__title { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+/* The chosen row steps right and gets a bar, so it does not rely on colour */
+.ns-row[data-selected] { padding-inline-start: 14px; } .ns-row[data-selected]::before { content: ""; position: absolute; inset: 6px auto 6px 0; inline-size: 6px; background: var(--ns-signal-line); }
+
+.ns-task__label { flex: 1; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.ns-shell .ns-task input { appearance: none; flex: none; margin: 0; inline-size: 22px; block-size: 22px; border: 2px solid var(--ns-text); background: none; cursor: inherit; }
+.ns-shell .ns-task input:checked { border-color: var(--ns-ink); outline: 1px solid var(--ns-signal-line); background: linear-gradient(var(--ns-ink) 0 0) center / 10px 10px no-repeat var(--ns-signal); }
+.ns-shell .ns-task input:focus-visible { outline: 2px solid var(--ns-text); }
+.ns-task:has(:checked) .ns-row__title { color: var(--ns-muted); text-decoration: line-through; text-decoration-thickness: 2px; }
+
+.ns-tag { display: inline-flex; align-items: center; gap: 5px; padding: 1px 7px; border-radius: 2px; background: var(--ns-raised); font-weight: 600; white-space: nowrap; }
+.ns-tag[data-tone] { color: var(--ns-ink); } .ns-tag[data-tone="accent"] { background: var(--ns-accent); } .ns-tag[data-tone="signal"] { background: var(--ns-signal); } .ns-tag[data-tone="danger"] { background: var(--ns-danger); } .ns-tag[data-tone="ok"] { background: var(--ns-ok); }
+
+.ns-disclosure { border-block: 1px solid var(--ns-line); } .ns-disclosure + .ns-disclosure { border-block-start: 0; }
+.ns-disclosure summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-block-size: 46px; font-weight: 650; cursor: pointer; list-style: none; } .ns-disclosure summary::-webkit-details-marker { display: none; }
+.ns-disclosure summary::after { content: ""; flex: none; inline-size: 14px; block-size: 14px; margin-inline-end: 4px; background: linear-gradient(currentColor 0 0) center / 14px 2px no-repeat, linear-gradient(currentColor 0 0) center / 2px 14px no-repeat; }
+.ns-disclosure[open] summary::after { background: linear-gradient(currentColor 0 0) center / 14px 2px no-repeat; }
+.ns-disclosure summary:hover span { text-decoration: underline; text-underline-offset: 3px; } .ns-disclosure > div { padding-block: 2px 16px; max-inline-size: 72ch; }
+
+.ns-empty { display: grid; justify-items: start; gap: 10px; padding: 28px 24px; border: 2px dashed var(--ns-line); }
+.ns-empty > .ns-icon { inline-size: 28px; block-size: 28px; } .ns-shell .ns-empty h3 { font-size: var(--ns-size-3); } .ns-empty p { max-inline-size: 52ch; }

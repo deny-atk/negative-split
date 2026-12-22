@@ -1,0 +1,27 @@
+{
+  "name": "negative-split",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "React and CSS interface kit with graphic assets, inspired by the look of Bungie's Marathon. Unofficial.",
+  "scripts": {
+    "dev": "vite",
+    "assets": "node scripts/build-assets.mjs",
+    "font": "uv run --with fonttools==4.69.1 --with brotli --with shapely scripts/build-font.py",
+    "registry": "node scripts/build-registry.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && npm run assets && npm run registry && vite build"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  },
+  "license": "(CC0-1.0 AND OFL-1.1)"
+}

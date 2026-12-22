@@ -1,0 +1,40 @@
+.ns-field { display: grid; gap: 6px; }
+.ns-field label, .ns-slider label { font-weight: 650; }
+.ns-field p { display: flex; gap: 6px; color: var(--ns-muted); }
+.ns-shell .ns-input {
+  inline-size: 100%; block-size: max(42px, var(--ns-hit)); padding: 0 12px; border: 1px solid var(--ns-line); border-radius: 2px;
+  background: var(--ns-panel); color: var(--ns-text); font: 500 0.9375rem/1 var(--ns-mono); appearance: none;
+}
+.ns-shell .ns-input::placeholder { color: var(--ns-muted); opacity: 1; }
+.ns-shell .ns-input:hover { border-color: var(--ns-muted); }
+.ns-shell .ns-input:focus-visible { outline: 2px solid var(--ns-focus, var(--ns-signal-line)); outline-offset: -1px; }
+.ns-field[data-invalid] .ns-input { border-color: var(--ns-danger); border-inline-start-width: 6px; }
+.ns-field[data-invalid] p { color: var(--ns-bad-text); }
+.ns-shell .ns-textarea { block-size: auto; min-block-size: 110px; padding-block: 11px; line-height: 1.55; resize: vertical; field-sizing: content; }
+.ns-inputbox { position: relative; display: block; } .ns-inputbox > .ns-icon { position: absolute; inset: 0 auto 0 12px; margin-block: auto; inline-size: 16px; block-size: 16px; pointer-events: none; } .ns-shell .ns-inputbox > .ns-icon + input { padding-inline-start: 38px; }
+.ns-select { position: relative; } .ns-select > .ns-icon { position: absolute; inset-inline-end: 12px; inset-block: 0; margin-block: auto; inline-size: 14px; block-size: 14px; pointer-events: none; }
+.ns-select option { background: var(--ns-panel); color: var(--ns-text); }
+
+.ns-tick { display: inline-flex; align-items: center; gap: 10px; min-block-size: calc(var(--ns-hit) - 8px); cursor: pointer; }
+.ns-tick:has(:disabled) { color: var(--ns-muted); cursor: not-allowed; }
+.ns-shell .ns-tick input { appearance: none; flex: none; margin: 0; inline-size: 20px; block-size: 20px; border: 2px solid var(--ns-text); cursor: inherit; background: none; }
+.ns-shell .ns-tick input:disabled { border-color: var(--ns-line); }
+.ns-tick input[data-look="box"]:checked { background: linear-gradient(var(--ns-text) 0 0) center / 10px 10px no-repeat; }
+.ns-shell .ns-tick input[data-look="radio"] { border-radius: 50%; }
+.ns-tick input[data-look="radio"]:checked { background: radial-gradient(var(--ns-text) 0 4.5px, transparent 5px); }
+/* The switch is two stacked half-tracks; the block sits high when off and low-right when on */
+.ns-shell .ns-tick input[data-look="switch"] {
+  inline-size: 40px; border: 0; border-radius: 0; block-size: 20px;
+  background: linear-gradient(var(--ns-text) 0 0) 0 0 / 18px 100%, linear-gradient(var(--ns-line) 0 0) 0 100% / 100% 100%; background-repeat: no-repeat; transition: background-position 120ms steps(3);
+}
+.ns-shell .ns-tick input[data-look="switch"]:checked { background: linear-gradient(var(--ns-ink) 0 0) calc(100% - 3px) 3px / 14px 14px, linear-gradient(var(--ns-signal) 0 0); background-repeat: no-repeat; outline: 1px solid var(--ns-signal-line); }
+
+.ns-slider { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
+.ns-slider output { font: 400 1rem/1 var(--ns-code); }
+.ns-shell .ns-slider input {
+  grid-column: 1 / -1; appearance: none; inline-size: 100%; block-size: 28px; margin: 0; cursor: ew-resize; border-radius: 0;
+  background: linear-gradient(90deg, var(--ns-text) calc(var(--share) * 100%), transparent 0) center / 100% 6px no-repeat,
+    repeating-linear-gradient(90deg, var(--ns-line) 0 1px, transparent 1px calc((100% - 1px) / 20)) center / 100% 18px no-repeat, linear-gradient(var(--ns-line) 0 0) center / 100% 6px no-repeat;
+}
+.ns-slider input::-webkit-slider-thumb { appearance: none; inline-size: 12px; block-size: 26px; background: var(--ns-text); border: 3px solid var(--ns-ground); }
+.ns-slider input::-moz-range-thumb { inline-size: 6px; block-size: 20px; background: var(--ns-text); border: 3px solid var(--ns-ground); border-radius: 0; }

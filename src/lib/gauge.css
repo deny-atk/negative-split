@@ -1,0 +1,9 @@
+.ns-gauge { position: relative; inline-size: 120px; aspect-ratio: 1; display: grid; place-items: center; }
+.ns-gauge svg { position: absolute; inset: 0; fill: none; stroke: currentColor; overflow: visible; }
+.ns-gauge > span { font-size: 1.375rem; }
+.ns-gauge__ticks { stroke-width: 1; opacity: 0.7; } .ns-gauge__track { stroke-width: 1; opacity: 0.6; }
+.ns-gauge__value { stroke: var(--ns-accent); stroke-width: 6; } .ns-gauge__inner { stroke-width: 1.5; stroke-dasharray: 26 3 2 3; }
+.ns-gauge__value, .ns-gauge__inner { transform-origin: 50% 50%; }
+.ns-gauge[data-busy] .ns-gauge__value { animation: ns-turn 1.4s steps(28) infinite; }
+.ns-gauge[data-busy] .ns-gauge__inner { animation: ns-turn 5s linear infinite reverse; }
+@keyframes ns-turn { to { rotate: 1turn; } }

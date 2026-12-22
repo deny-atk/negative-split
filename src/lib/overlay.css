@@ -1,0 +1,15 @@
+.ns-menu { display: inline-flex; anchor-scope: --ns-menu; } .ns-menu > .ns-button { anchor-name: --ns-menu; }
+.ns-shell .ns-menu__list { position: fixed; position-anchor: --ns-menu; inset: auto; position-area: block-end span-inline-start; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; margin: 4px 0; padding: 4px; min-inline-size: 180px; border: 0; background: var(--ns-pick); color: var(--ns-pick-ink); border-radius: var(--ns-radius); }
+/* Without anchor positioning the list opens in the middle, still usable */
+@supports not (position-area: block-end) { .ns-shell .ns-menu__list { inset: 0; margin: auto; block-size: fit-content; inline-size: fit-content; } }
+.ns-menu__list:popover-open { display: grid; } .ns-shell .ns-menu__list button { display: flex; align-items: center; gap: 10px; min-block-size: var(--ns-hit); padding: 0 12px; border-radius: 2px; font-weight: 600; --ns-focus: var(--ns-pick-ink); }
+.ns-shell .ns-menu__list button:is(:hover, :focus-visible) { background: var(--ns-signal); color: var(--ns-ink); outline-offset: -2px; } .ns-shell .ns-menu__list button[data-danger]:is(:hover, :focus-visible) { background: var(--ns-danger); }
+.ns-shell .ns-menu__list button[data-danger] { box-shadow: inset 6px 0 var(--ns-danger); }
+
+.ns-shell .ns-toasts { inset: auto 0 calc(20px + env(safe-area-inset-bottom, 0px)); margin-inline: auto; inline-size: min(420px, calc(100vw - 32px)); padding: 0; border: 0; background: none; overflow: visible; } .ns-toasts:popover-open { display: grid; gap: 6px; }
+.ns-shell .ns-toast { display: flex; align-items: stretch; justify-content: space-between; background: var(--ns-signal); color: var(--ns-ink); font-weight: 650; padding-inline-start: 14px; line-height: 1.3; padding-block: 0; min-block-size: 46px; align-items: center; animation: ns-step-in 200ms steps(4); --ns-focus: var(--ns-ink); }
+.ns-shell .ns-toast button { align-self: stretch; padding-inline: 16px; font-weight: 750; border-inline-start: 1.5px solid; } .ns-shell .ns-toast button:hover { background: var(--ns-ink); color: var(--ns-signal); }
+@keyframes ns-step-in { from { clip-path: inset(0 0 100% 0); translate: 24px 0; } }
+
+.ns-hint { position: relative; display: inline-flex; } .ns-hint > [role="tooltip"] { position: absolute; inset: auto auto calc(100% + 6px) 50%; translate: -50% 0; inline-size: max-content; max-inline-size: 240px; padding: 5px 9px; background: var(--ns-pick); color: var(--ns-pick-ink); font-weight: 600; visibility: hidden; z-index: 4; pointer-events: none; }
+.ns-hint:is(:hover, :focus-within) > [role="tooltip"] { visibility: visible; transition: visibility 0s 300ms; }

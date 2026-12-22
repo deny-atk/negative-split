@@ -1,0 +1,26 @@
+.ns-dialog { inline-size: min(900px, calc(100vw - 32px)); max-block-size: calc(100dvh - 32px); padding: 0; border: 0; background: none; color: var(--ns-text); overflow: visible; }
+.ns-dialog::backdrop { background: rgb(8 8 10 / 0.72); }
+.ns-dialog__sheet { position: relative; background: var(--ns-ground); max-block-size: calc(100dvh - 32px); overflow: auto; }
+.ns-dialog[open] .ns-dialog__sheet { animation: ns-step-in 260ms steps(5); }
+@keyframes ns-step-in { from { clip-path: inset(0 0 100% 0); translate: 24px 0; } }
+.ns-dialog header { display: flex; align-items: center; gap: 14px; padding: 0 0 0 16px; background: var(--ns-system); color: #fff; }
+.ns-shell .ns-dialog h2 { flex: 1; font-size: 1.375rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; padding-block: 16px; }
+.ns-shell .ns-dialog header button { align-self: stretch; padding-inline: 18px; }
+.ns-shell .ns-dialog header button:hover { background: #fff; color: var(--ns-system); }
+.ns-shell .ns-dialog header button:focus-visible { outline-offset: -4px; }
+.ns-dialog[data-tone="plain"] { inline-size: min(560px, calc(100vw - 32px)); } .ns-dialog[data-tone="plain"] header { background: var(--ns-pick); color: var(--ns-pick-ink); } .ns-shell .ns-dialog[data-tone="plain"] h2 { letter-spacing: 0; font-size: var(--ns-size-3); text-transform: none; } .ns-shell .ns-dialog[data-tone="plain"] header button:hover { background: var(--ns-signal); color: var(--ns-ink); }
+.ns-dialog header button { --ns-focus: currentColor; }
+.ns-dialog__body { display: grid; align-content: start; gap: 16px; padding: 26px 28px; font-size: 0.875rem; max-inline-size: 72ch; }
+.ns-dialog__body h3 { color: var(--ns-signal-line); font-weight: 600; }
+.ns-dialog__actions { display: flex; flex-wrap: wrap; gap: 8px; padding-block-start: 12px; }
+@media (min-width: 720px) {
+  .ns-dialog__sheet--figure { display: grid; grid-template-columns: 1fr 1fr; } .ns-dialog__sheet--figure header { grid-column: 1 / -1; }
+}
+.ns-dialog__figure { min-block-size: 260px; }
+
+.ns-notice { display: flex; gap: 12px; align-items: start; padding: 12px 14px; background: var(--ns-panel); border-radius: 2px; }
+.ns-notice > div { flex: 1; } .ns-notice strong { font-weight: 700; }
+.ns-notice[data-tone="system"] { background: var(--ns-system); color: #fff; }
+.ns-notice[data-tone="signal"] { background: var(--ns-signal); color: var(--ns-ink); }
+.ns-notice[data-tone="danger"] { background: var(--ns-danger); color: var(--ns-ink); }
+.ns-notice :focus-visible { outline-color: currentColor; }

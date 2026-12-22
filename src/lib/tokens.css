@@ -1,0 +1,75 @@
+@font-face { font-family: "Splitgrid"; src: url("./fonts/Splitgrid-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Splitgrid"; src: url("./fonts/Splitgrid-Heavy.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "NS Wide"; src: url("./fonts/Archivo-latin.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "NS Mono"; src: url("./fonts/ChivoMono-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "NS Name"; src: url("./fonts/LibreCaslonCondensed-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+/* light-dark() follows color-scheme, so one attribute switches everything: data-theme="light", "dark" or "auto".
+   Paper sets its own scheme and flips the same way wherever it sits. */
+.ns-shell {
+  /* Ground */
+  --ns-void: light-dark(#d9dbdf, #0b0c0b);
+  --ns-ground: light-dark(#ebecee, #141514);
+  --ns-panel: light-dark(#f8f8f7, #1c1d1c);
+  --ns-raised: light-dark(#cfd1d6, #2d2e32);
+  --ns-line: light-dark(#8b8d96, #3b3c41);
+  --ns-text: light-dark(#111211, #ecede8);
+  --ns-muted: light-dark(#44464d, #a0a2a8);
+
+  /* The chosen item in a menu or a set: the strongest block after the signal */
+  --ns-pick: light-dark(#111211, #e3e4e6);
+  --ns-pick-ink: light-dark(#ecede8, #111211);
+
+  /* The same in both themes */
+  --ns-paper: #bbbdc4; /* cold grey stock for cards a person has to read and decide on */
+  --ns-paper-deep: #a2a4ad;
+  --ns-ink: #111211;
+  --ns-chalk: #ecede8;
+
+  /* Signal marks the current or primary thing. System is only for overlays. */
+  --ns-signal: #c2fe0c;
+  --ns-signal-deep: #8fbc0a;
+  --ns-signal-line: light-dark(#111211, #c2fe0c); /* signal as a line or as text, where lime on white would vanish */
+  --ns-system: #1800ff;
+  --ns-danger: #f03a35;
+  --ns-ok: #3ddc7a;
+  --ns-good-text: light-dark(#0a6230, #3ddc7a);
+  --ns-bad-text: light-dark(#9c0f12, #ff7a70);
+
+  /* Five levels, for priority, rating, rarity or anything else in steps. Always shown with notches and a number as well. */
+  --ns-level-1: #c9cbd0;
+  --ns-level-2: #3ddc7a;
+  --ns-level-3: #55a8ff;
+  --ns-level-4: #bd72ff;
+  --ns-level-5: #ffd21f;
+
+  /* One job per typeface */
+  --ns-wide: "NS Wide", "Archivo", "Helvetica Neue", Arial, sans-serif; /* where am I, what is this */
+  --ns-mono: "NS Mono", "Chivo Mono", ui-monospace, monospace; /* everything you read */
+  --ns-name: "NS Name", "Libre Caslon Condensed", Georgia, serif; /* names of people, only */
+  --ns-code: "Splitgrid", "NS Mono", ui-monospace, monospace; /* levels, counters, short codes */
+
+  --ns-size-1: 0.8125rem; /* 13px: the floor for anything meant to be read */
+  --ns-size-2: 0.9375rem;
+  --ns-size-3: 1.125rem;
+  --ns-size-4: 1.75rem;
+  --ns-size-5: 2.75rem;
+
+  --ns-hit: 40px; /* height of anything pressable; 44px where the pointer is a finger */
+  --ns-radius: 4px;
+  --ns-step: 8px; /* how far the lower half of a split card moves */
+  --ns-ease: cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+@media (pointer: coarse) { .ns-shell { --ns-hit: 44px; } }
+
+/* The accent, set on a shell or any element inside one. For your own colour, set --ns-accent next to data-accent="custom";
+   keep it light enough for black text. */
+:where(.ns-shell, [data-accent]) { --ns-accent: #ff9d1c; }
+[data-accent="orange"] { --ns-accent: #ff9d1c; }
+[data-accent="sky"] { --ns-accent: #5cb0ff; }
+[data-accent="pink"] { --ns-accent: #ff86b4; }
+[data-accent="red"] { --ns-accent: #ff5240; }
+[data-accent="violet"] { --ns-accent: #b98aff; }
+[data-accent="mint"] { --ns-accent: #5fe3b0; }
+/* Declared again at each accent, because it is worked out from the accent in force there */
+.ns-shell, [data-accent] { --ns-accent-text: light-dark(oklch(from var(--ns-accent) 0.42 c h), var(--ns-accent)); }

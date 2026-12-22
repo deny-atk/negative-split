@@ -1,0 +1,26 @@
+.ns-chart { color: var(--ns-muted); font-variant-numeric: tabular-nums; } .ns-chart b { color: var(--ns-text); font-weight: 700; }
+.ns-chart__tick { position: absolute; inset-inline: 0; border-block-start: 1px solid color-mix(in oklab, var(--ns-line), transparent 45%); line-height: 1.6; pointer-events: none; }
+
+.ns-stat { display: grid; gap: 6px; align-content: start; } .ns-shell .ns-stat__value { font-size: clamp(1.5rem, 5cqi, 2.25rem); font-weight: 750; letter-spacing: -0.02em; white-space: nowrap; } .ns-stat > p:first-child { font-weight: 600; } .ns-stat__change { color: var(--ns-muted); }
+.ns-stat__change[data-good="true"] b { color: var(--ns-good-text); } .ns-stat__change[data-good="false"] b { color: var(--ns-bad-text); }
+
+.ns-columns__plot { position: relative; block-size: 176px; margin-block: 24px; border-block-end: 1px solid var(--ns-text); }
+.ns-columns__bars { position: absolute; inset: 0 0 0 calc(var(--ticks) * 1ch + 8px); display: flex; }
+.ns-column { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: end; align-items: center; }
+.ns-column i { inline-size: calc(100% - 6px); max-inline-size: 24px; block-size: calc(var(--share) * 100%); background: var(--ns-muted); }
+.ns-column[data-focus] i { background: var(--ns-accent); box-shadow: 0 0 0 1px light-dark(var(--ns-ink), transparent); }
+.ns-column b { position: absolute; inset-block-end: calc(var(--share) * 100% + 2px); opacity: 0; padding: 0 5px; white-space: nowrap; } .ns-column[data-focus] b, .ns-column:hover b { opacity: 1; } .ns-columns__bars:hover .ns-column[data-focus]:not(:hover) b { opacity: 0; }
+.ns-column:hover b { background: var(--ns-panel); z-index: 1; } .ns-column:hover i { background: var(--ns-text); } .ns-column span { position: absolute; inset-block-start: calc(100% + 6px); white-space: nowrap; } .ns-column[data-focus] span { color: var(--ns-text); font-weight: 700; }
+
+.ns-line__read { padding-block-end: 8px; } .ns-line__read b { font-size: 1.125rem; margin-inline-end: 6px; }
+.ns-line__plot { position: relative; block-size: 120px; border-block-end: 1px solid var(--ns-text); cursor: crosshair; touch-action: pan-y; } .ns-line__plot svg { display: block; inline-size: 100%; block-size: 100%; overflow: visible; }
+.ns-line__path { fill: none; stroke: var(--ns-accent-text); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.ns-line__plot > i { position: absolute; inline-size: 10px; block-size: 10px; translate: -50% -50%; background: var(--ns-accent-text); outline: 2px solid var(--ns-panel); } .ns-line__plot > s { position: absolute; inset-block: 0; border-inline-start: 1px solid var(--ns-text); }
+.ns-line__ends { display: flex; justify-content: space-between; padding-block-start: 6px; }
+
+.ns-days__scroll { position: relative; display: flex; flex-direction: row-reverse; overflow-x: auto; padding-block-end: 8px; } /* reversed, so a narrow screen starts at the latest week */
+.ns-days__grid { flex: none; margin-inline-end: auto; display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 14px); grid-auto-columns: 14px; gap: 3px; }
+.ns-days i { background: var(--day); }
+.ns-days i[data-amount="0"] { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ns-line), transparent 35%); }
+.ns-days i[data-amount="1"] { --day: color-mix(in oklab, var(--ns-accent) 42%, var(--ns-panel)); } .ns-days i[data-amount="2"] { --day: light-dark(color-mix(in oklab, var(--ns-accent) 80%, var(--ns-panel)), color-mix(in oklab, var(--ns-accent) 60%, var(--ns-panel))); }
+.ns-days i[data-amount="3"] { --day: light-dark(color-mix(in oklab, var(--ns-accent) 62%, var(--ns-accent-text)), color-mix(in oklab, var(--ns-accent) 80%, var(--ns-panel))); } .ns-days i[data-amount="4"] { --day: var(--ns-accent-text); }
