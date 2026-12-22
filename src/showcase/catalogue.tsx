@@ -1,16 +1,17 @@
 import { useState, type ReactNode } from "react";
 import {
   AppFrame, Bar, Button, Capsule, Checkbox, ColumnChart, CompareTable, DataTable, DayGrid, Dialog, Disclosure, Empty, FooterBar, Gauge, Hint, HoldButton, Icon, IconButton, LevelPlate, LevelTag, LineChart, List, MarkSheet, Menu, MosaicPlate, NavTabs, Notice, Panel, Profile, Radio,
-  Row, Segmented, Select, SideMenu, SizeTag, Slider, SplitCard, Standings, Stat, StepLabel, StepSheet, Swarm, Switch, Tag, TaskRow, Terminal, TextArea, TextField, Ticker, Tile, TileGrid, toast, type Day, type Level,
+  Row, Segmented, Select, SideMenu, SizeTag, Slider, SplitCard, Standings, Stat, StepLabel, StepSheet, Swarm, Switch, Tag, TaskRow, Terminal, TextArea, TextField, Ticker, Tile, TileGrid, toast, type Level,
 } from "../lib";
 import { AbilityChip, Compass, CrewList, Tracker } from "../lib/game";
 import { crew } from "./art";
 import { assembly } from "./drawings";
+import { runningLog } from "./data";
 
 export type Entry = { id: string; name: string; file: string; use: string; code: string; demo: () => ReactNode };
 
 const rooms = [{ id: "all", label: "All" }, { id: "kitchen", label: "Kitchen" }, { id: "garden", label: "Garden" }];
-const days: Day[] = Array.from({ length: 84 }, (_, i) => ({ date: new Date(Date.UTC(2026, 9, 1 + i)).toISOString().slice(0, 10), amount: ([0, 2, 1, 0, 3, 4, 0, 1, 2, 0, 4, 3, 1] as const)[i % 13] }));
+const days = runningLog(84);
 const week = [["Mon", 42], ["Tue", 65], ["Wed", 30], ["Thu", 88], ["Fri", 51], ["Sat", 120], ["Sun", 74]].map(([label, value]) => ({ label: label as string, value: value as number }));
 
 function ButtonsDemo() {
@@ -29,7 +30,7 @@ function NavDemo() {
 }
 function FrameDemo() {
   const [at, setAt] = useState("home");
-  return <div className="frames">{[640, 320].map((w) => <div key={w} style={{ inlineSize: w }}><AppFrame name="Demo" titleAs="h2" title={at === "home" ? "Home" : "Garden"} value={at} onChange={setAt} actions={<Button tone="signal" icon="plus">Add</Button>}
+  return <div className="frames">{["wide", "narrow"].map((w) => <div key={w} className={`frames__${w}`}><AppFrame name="Demo" titleAs="h2" title={at === "home" ? "Home" : "Garden"} value={at} onChange={setAt} actions={<Button tone="signal" icon="plus">Add</Button>}
     places={[{ id: "home", label: "Home", icon: "home" }, { id: "garden", label: "Garden", icon: "plant", count: 2 }]}><Panel title="Next up"><p>{at === "home" ? "Bins go out on Thursday." : "Two pots need water."}</p></Panel></AppFrame></div>)}</div>;
 }
 function ControlsDemo() {

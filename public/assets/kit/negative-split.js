@@ -199,11 +199,16 @@ function printMosaic(canvas, { src, dot = 2, shift = .12, seed = 7, inks = ["var
 		stop();
 	};
 }
-/** Turns any CSS colour, custom properties included, into RGBA bytes. */
-function toBytes(el, colour) {
+/** A canvas understands plain colours only, so custom properties and light-dark() are worked out by the page first. */
+function resolve(el, colour) {
 	el.style.color = colour;
 	const computed = getComputedStyle(el).color;
 	el.style.color = "";
+	return computed;
+}
+/** Turns any CSS colour, custom properties included, into RGBA bytes. */
+function toBytes(el, colour) {
+	const computed = resolve(el, colour);
 	const ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
 	ctx.fillStyle = computed;
 	ctx.fillRect(0, 0, 1, 1);
@@ -215,10 +220,10 @@ function drawSwarm(canvas, { seed = 4, count = 900 }) {
 		const { clientWidth: w, clientHeight: h } = canvas, ratio = devicePixelRatio || 1, next = random(seed);
 		canvas.width = w * ratio;
 		canvas.height = h * ratio;
-		const ctx = canvas.getContext("2d"), style = getComputedStyle(canvas);
+		const ctx = canvas.getContext("2d");
 		ctx.scale(ratio, ratio);
-		ctx.strokeStyle = style.getPropertyValue("--swarm-line");
-		ctx.fillStyle = style.getPropertyValue("--swarm-fill");
+		ctx.strokeStyle = resolve(canvas, "var(--swarm-line)");
+		ctx.fillStyle = resolve(canvas, "var(--swarm-fill)");
 		for (let i = 0; i < count; i++) {
 			const t = next(), spread = (next() + next() - 1) * h * (.1 + .42 * t);
 			const x = w * (.04 + .92 * t) + (next() - .5) * 30, y = h * (.86 - .62 * t ** 1.6) + spread;

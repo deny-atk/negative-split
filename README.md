@@ -4,6 +4,8 @@ An interface kit for personal apps, drawn after Bungie's *Marathon* (2026) and t
 
 This is an unofficial fan project. Bungie has no part in it. All artwork here is original; nothing was copied or traced from the game. [docs/research.md](docs/research.md) says what was borrowed from where.
 
+![A home screen made with the kit: a dithered blue picture, a to-do list and a torn project card](public/preview.png)
+
 ## See it
 
 The demo site is at [deny-atk.github.io/negative-split](https://deny-atk.github.io/negative-split/), with a [page built without React](https://deny-atk.github.io/negative-split/example.html). To run it yourself:

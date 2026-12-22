@@ -1,0 +1,7 @@
+.server { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.server > * { grid-column: span 5; } .server > .server__wide { grid-column: span 7; } .server > :is(.server__top, .server__log) { grid-column: 1 / -1; }
+.server__top { position: relative; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; min-block-size: 260px; padding: 20px; background: var(--ns-void); }
+.server__top .ns-swarm { position: absolute; inset: 0; } .server__top > :not(.ns-swarm) { position: relative; } .server__top .ns-steplabel { font-size: clamp(1.5rem, 3.4vw, 2.5rem); }
+.server__backup { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; } .server__backup > div:last-child { flex: 1 1 180px; display: grid; justify-items: start; gap: 14px; }
+.server__disks { display: grid; gap: 14px; } .server__disks > div:not(.ns-notice) { display: grid; gap: 4px; } .server__disks p:has(> span) { display: flex; justify-content: space-between; font-weight: 600; } .server__disks p > span { font-weight: 450; color: var(--ns-muted); }
+@media (max-width: 900px) { .server > *, .server > .server__wide { grid-column: 1 / -1; } }

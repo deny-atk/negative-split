@@ -1,9 +1,10 @@
 import { useState } from "react";
 import {
   AppFrame, Bar, Button, ColumnChart, DataTable, DayGrid, Dialog, Empty, HoldButton, IconButton, LevelTag, LineChart, List, Menu, MosaicPlate, Panel, Profile, Row, Segmented,
-  SplitCard, Stat, Tag, TaskRow, TextArea, TextField, Tile, TileGrid, toast, type Day, type IconName, type Level,
+  SplitCard, Stat, Tag, TaskRow, TextArea, TextField, Tile, TileGrid, toast, type IconName, type Level,
 } from "../lib";
 import { relay } from "./art";
+import { runningLog } from "./data";
 import "./everyday.css";
 
 const euro = (v: number) => `€${v.toLocaleString("en-GB", { maximumFractionDigits: 2 })}`;
@@ -23,11 +24,7 @@ const firstTasks: Task[] = [
   { id: "1", title: "Send the meter reading", note: "Closes at 18:00", tag: "Today", done: false }, { id: "2", title: "Post the parcel to Ines", note: "Weighs 1.2 kg", done: false },
   { id: "3", title: "Descale the kettle", done: true }, { id: "4", title: "Book the car service", note: "Before the end of January", done: false },
 ];
-// Repeats a made-up fortnight, so the grid has a believable rhythm
-const runs: Day[] = Array.from({ length: 364 }, (_, i) => {
-  const date = new Date(Date.UTC(2026, 11, 22) - (363 - i) * 864e5).toISOString().slice(0, 10), km = [5, 0, 8, 0, 5, 0, 12, 0, 6, 0, 0, 5, 14, 0][(i + (i > 260 ? 5 : i > 150 ? 3 : 0)) % 14];
-  return { date, amount: Math.min(4, Math.ceil(km / 4)) as Day["amount"], note: km ? `${km} km` : "rest" };
-});
+const runs = runningLog(364);
 
 function Today({ tasks, setTasks }: { tasks: Task[]; setTasks: (t: Task[]) => void }) {
   const [draft, setDraft] = useState("");
